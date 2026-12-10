@@ -1,0 +1,705 @@
+/* Five themes. Each is a material, not just a palette:
+   Midnight  - a dark felt-lined case, glassy tiles, the original pink and violet
+   Paper     - cream stock, ink outlines, hard offset shadows, a red pencil
+   Arcade    - an 8-bit cabinet: bevelled blocks, scanlines, a yellow bezel
+   Riso      - two-ink risograph print: blue and fluoro pink, off-register, halftone
+   Grove     - clay and moss: soft pebble tiles in a ceramic tray
+
+   Selectors are [data-theme] (not just html) so previews can scope a theme to one element. */
+
+/* ============ Midnight (default) ============ */
+
+:root,
+[data-theme='midnight'] {
+  color-scheme: dark;
+
+  --bg: #121019;
+  --surface: #1b1823;
+  --surface-2: #24202f;
+  --surface-3: #2f2a3c;
+  --ink: #f3eef8;
+  --ink-2: #bcb4ca;
+  --ink-3: #8a8299;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --accent: #ff80b5;
+  --on-accent: #26101b;
+  --accent-2: #a898ff;
+  --on-accent-2: #17102e;
+  --gold: #ffc861;
+  --star-off: #3a3448;
+  --focus: #a898ff;
+  --hint: #ffc861;
+  --on-hint: #26180a;
+  --scrim: rgba(6, 5, 10, 0.62);
+
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-size: 180px;
+  --texture-opacity: 0.05;
+  --texture-blend: normal;
+  --glow:
+    radial-gradient(900px 520px at 88% -12%, rgba(255, 128, 181, 0.09), transparent 62%),
+    radial-gradient(760px 520px at -12% 108%, rgba(168, 152, 255, 0.09), transparent 62%);
+
+  --font-display: 'Bricolage', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Bricolage', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-num: 'Bricolage', ui-sans-serif, system-ui, sans-serif;
+  --display-weight: 760;
+  --display-tracking: -0.04em;
+  --display-case: none;
+  --num-weight: 640;
+  --num-tracking: -0.02em;
+
+  --radius: 18px;
+  --radius-s: 12px;
+  --btn-radius: 14px;
+  --chip-radius: 999px;
+  --sheet-radius: 26px;
+  --switch-radius: 999px;
+
+  --btn-border-w: 0px;
+  --btn-border: transparent;
+  --btn-weight: 650;
+  --btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 12px 26px -14px rgba(255, 128, 181, 0.85);
+  --btn-shadow-press: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 10px -6px rgba(255, 128, 181, 0.7);
+  --btn-press: translateY(1px) scale(0.99);
+  --btn2-bg: var(--surface-2);
+  --btn2-border-w: 1px;
+  --btn2-border: var(--line);
+  --btn2-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --icon-btn-border: 1px solid var(--line);
+
+  --card-bg: var(--surface-2);
+  --card-border: 1px solid var(--line);
+  --card-shadow: none;
+  --sheet-border: 1px solid var(--line);
+  --sheet-shadow: 0 -24px 60px -20px rgba(0, 0, 0, 0.75);
+
+  --board-bg: #0b0a10;
+  --board-pad: 8px;
+  --board-radius: 22px;
+  --board-border: 1px solid rgba(255, 255, 255, 0.07);
+  --board-shadow: 0 0 0 7px #17141f, 0 0 0 8px rgba(255, 255, 255, 0.05), 0 44px 80px -34px rgba(0, 0, 0, 0.9);
+  --tile-gap: 4px;
+  --tile-radius: 11px;
+  --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 8px 16px -8px rgba(0, 0, 0, 0.8);
+  --tile-overlay: linear-gradient(160deg, rgba(255, 255, 255, 0.1), transparent 38%);
+  --slot-bg: #07060b;
+  --slot-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.8);
+  --num-bg: rgba(12, 10, 18, 0.8);
+  --num-ink: #fff;
+  --num-radius: 7px;
+  --swatch-tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  --thumb-shadow: 0 0 0 1px var(--line-strong), 0 10px 20px -10px rgba(0, 0, 0, 0.8);
+  --demo-tilt: -3deg;
+}
+
+[data-theme='midnight'] .demo {
+  filter: drop-shadow(0 30px 40px rgba(255, 128, 181, 0.12));
+}
+
+/* ============ Paper ============ */
+
+[data-theme='paper'] {
+  color-scheme: light;
+
+  --bg: #efe7d7;
+  --surface: #faf6ee;
+  --surface-2: #f2eadb;
+  --surface-3: #e5dac5;
+  --ink: #1f1b16;
+  --ink-2: #4c443a;
+  --ink-3: #7f7566;
+  --line: rgba(31, 27, 22, 0.16);
+  --line-strong: #1f1b16;
+  --accent: #d6452a;
+  --on-accent: #fff8ef;
+  --accent-2: #23467d;
+  --on-accent-2: #fff8ef;
+  --gold: #d6452a;
+  --star-off: #d9cdb7;
+  --focus: #23467d;
+  --hint: #23467d;
+  --on-hint: #fff8ef;
+  --scrim: rgba(45, 34, 20, 0.32);
+
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-size: 220px;
+  --texture-opacity: 0.32;
+  --texture-blend: multiply;
+  --glow: none;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-body: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-num: 'Fraunces', Georgia, serif;
+  --display-weight: 560;
+  --display-tracking: -0.025em;
+  --wordmark-style: italic;
+  --num-weight: 520;
+  --num-tracking: 0;
+
+  --radius: 6px;
+  --radius-s: 4px;
+  --btn-radius: 6px;
+  --chip-radius: 4px;
+  --sheet-radius: 10px;
+  --switch-radius: 4px;
+
+  --btn-border-w: 1.5px;
+  --btn-border: #1f1b16;
+  --btn-weight: 600;
+  --btn-shadow: 3px 3px 0 #1f1b16;
+  --btn-shadow-press: 0 0 0 #1f1b16;
+  --btn-press: translate(3px, 3px);
+  --btn2-bg: var(--surface);
+  --btn2-bg-hover: #fffdf8;
+  --btn2-border-w: 1.5px;
+  --btn2-border: #1f1b16;
+  --btn2-shadow: 3px 3px 0 #1f1b16;
+  --icon-btn-border: 1.5px solid #1f1b16;
+  --icon-btn-bg: var(--surface);
+  --icon-btn-shadow: 2px 2px 0 #1f1b16;
+  --opt-border-w: 1.5px;
+  --opt-shadow: 3px 3px 0 #1f1b16;
+
+  --card-bg: var(--surface);
+  --card-border: 1.5px solid #1f1b16;
+  --card-shadow: 3px 3px 0 #1f1b16;
+  --card-border-strong: 1.5px solid #1f1b16;
+  --sheet-border: 1.5px solid #1f1b16;
+  --sheet-shadow: 0 -6px 0 rgba(31, 27, 22, 0.06);
+
+  --board-bg: #e2d6bf;
+  --board-pad: 10px;
+  --board-radius: 6px;
+  --board-border: 1.5px solid #1f1b16;
+  --board-shadow: 7px 7px 0 #1f1b16;
+  --tile-gap: 6px;
+  --tile-radius: 2px;
+  --tile-shadow: 0 0 0 1.5px #1f1b16, 3px 3px 0 1.5px #1f1b16;
+  --slot-bg: repeating-linear-gradient(-45deg, rgba(31, 27, 22, 0.13) 0 1px, transparent 1px 7px);
+  --slot-shadow: inset 0 0 0 1px rgba(31, 27, 22, 0.28);
+  --num-bg: #faf6ee;
+  --num-ink: #1f1b16;
+  --num-radius: 2px;
+  --swatch-tile-shadow: 1.5px 1.5px 0 #1f1b16;
+  --preview-board-border: 1.5px solid #1f1b16;
+  --thumb-shadow: 0 0 0 1.5px #1f1b16, 3px 3px 0 1.5px #1f1b16;
+  --demo-tilt: 2.5deg;
+}
+
+/* A masthead rule under the wordmark, like the front page of a broadsheet. */
+[data-theme='paper'] .home-head {
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #1f1b16;
+}
+
+[data-theme='paper'] .wordmark {
+  --wm-ratio: 2.55;
+  font-weight: 480;
+  font-variation-settings: 'opsz' 144;
+}
+
+[data-theme='paper'] h2,
+[data-theme='paper'] .btn-hero-label {
+  font-style: italic;
+  font-weight: 520;
+}
+
+[data-theme='paper'] .home-lede {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+}
+
+[data-theme='paper'] .chip[aria-selected='true'] {
+  background: var(--accent);
+  border-color: #1f1b16;
+  color: var(--on-accent);
+}
+
+[data-theme='paper'] .chip {
+  border-color: #1f1b16;
+}
+
+[data-theme='paper'] .pic[aria-checked='true'] {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #1f1b16, 4px 4px 0 4px #1f1b16;
+}
+
+[data-theme='paper'] .progress-track {
+  height: 6px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #1f1b16;
+}
+
+[data-theme='paper'] .progress-fill {
+  background: var(--accent);
+  border-radius: 0;
+}
+
+/* ============ Arcade ============ */
+
+[data-theme='arcade'] {
+  color-scheme: dark;
+
+  --bg: #17133b;
+  --surface: #211b53;
+  --surface-2: #2c256b;
+  --surface-3: #3a3287;
+  --ink: #fff4d6;
+  --ink-2: #cdc4ff;
+  --ink-3: #9a91da;
+  --line: rgba(0, 0, 0, 0.55);
+  --line-strong: #000;
+  --accent: #ffd23f;
+  --on-accent: #17133b;
+  --accent-2: #3be6b8;
+  --on-accent-2: #0d1a2b;
+  --red: #ff4f6d;
+  --gold: #ffd23f;
+  --star-off: #3a3287;
+  --focus: #3be6b8;
+  --hint: #3be6b8;
+  --on-hint: #0d1a2b;
+  --scrim: rgba(5, 3, 22, 0.72);
+
+  --texture: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.24) 0 2px, transparent 2px 4px);
+  --texture-size: auto;
+  --texture-opacity: 1;
+  --texture-blend: normal;
+  --glow: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, 0.5) 100%);
+
+  --font-display: 'Silkscreen', ui-monospace, 'Courier New', monospace;
+  --font-body: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
+  --font-num: 'Silkscreen', ui-monospace, monospace;
+  --display-weight: 700;
+  --display-tracking: 0.01em;
+  --display-case: uppercase;
+  --num-weight: 400;
+  --num-tracking: 0;
+
+  --radius: 0px;
+  --radius-s: 0px;
+  --btn-radius: 0px;
+  --chip-radius: 0px;
+  --sheet-radius: 0px;
+  --switch-radius: 0px;
+
+  --btn-border-w: 3px;
+  --btn-border: #000;
+  --btn-weight: 600;
+  --btn-case: uppercase;
+  --btn-tracking: 0.05em;
+  --btn-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.28), inset 4px 4px 0 rgba(255, 255, 255, 0.4), 4px 4px 0 #000;
+  --btn-shadow-press: inset 4px 4px 0 rgba(0, 0, 0, 0.28), 0 0 0 #000;
+  --btn-press: translate(4px, 4px);
+  --btn2-bg: var(--surface-3);
+  --btn2-bg-hover: #463d9c;
+  --btn2-border-w: 3px;
+  --btn2-border: #000;
+  --btn2-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.28), inset 4px 4px 0 rgba(255, 255, 255, 0.14), 4px 4px 0 #000;
+  --icon-btn-border: 3px solid #000;
+  --icon-btn-bg: var(--surface-3);
+  --icon-btn-shadow: 3px 3px 0 #000;
+  --opt-border-w: 3px;
+  --opt-shadow: 4px 4px 0 #000;
+
+  --card-bg: var(--surface-2);
+  --card-border: 3px solid #000;
+  --card-shadow: 4px 4px 0 #000;
+  --card-border-strong: 4px solid #000;
+  --sheet-border: 4px solid #000;
+  --sheet-shadow: 0 -8px 0 rgba(0, 0, 0, 0.4);
+
+  --board-bg: #000;
+  --board-pad: 6px;
+  --board-radius: 0px;
+  --board-border: 4px solid #000;
+  --board-shadow: 0 0 0 5px var(--accent), 0 0 0 9px #000, 14px 14px 0 9px rgba(0, 0, 0, 0.45);
+  --tile-gap: 4px;
+  --tile-radius: 0px;
+  --tile-shadow: inset -4px -4px 0 rgba(0, 0, 0, 0.36), inset 4px 4px 0 rgba(255, 255, 255, 0.3);
+  --slot-bg: repeating-conic-gradient(#141139 0 25%, #0c0a25 0 50%) 0 0 / 8px 8px;
+  --slot-shadow: none;
+  --num-bg: #000;
+  --num-ink: var(--accent);
+  --num-radius: 0px;
+  --swatch-tile-shadow: inset -2px -2px 0 rgba(0, 0, 0, 0.35), inset 2px 2px 0 rgba(255, 255, 255, 0.35);
+  --preview-board-border: 2px solid var(--accent);
+  --thumb-shadow: 0 0 0 3px #000, 4px 4px 0 3px #000;
+  --demo-tilt: 0deg;
+}
+
+[data-theme='arcade'] .wordmark {
+  --wm-ratio: 5.85;
+  --wm-max: 5rem;
+  color: var(--accent);
+  text-shadow: 4px 4px 0 var(--red), 8px 8px 0 #000;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 419px) {
+  [data-theme='arcade'] .brand-mark,
+  [data-theme='riso'] .brand-mark {
+    display: none;
+  }
+
+  [data-theme='arcade'] .wordmark,
+  [data-theme='riso'] .wordmark {
+    --wm-chrome: 64px;
+  }
+}
+
+/* Pixelify Sans nearly closes its capital C, so at label sizes "City" reads
+   as "Oity". Short labels go in Silkscreen, whose letters stay distinct;
+   sentences keep Pixelify, where the lowercase c reads fine. */
+[data-theme='arcade'] :is(.btn, .tool, .chip, .eyebrow, .game-level, .hud dt, .badge, .btn-hero-meta,
+  .progress-text, .theme-current, .theme-card-name, .size-name, .size-dims, .switch-row strong,
+  .target-label, .records-table th, .records-table td, .pic-upload, .link-btn, kbd) {
+  font-family: 'Silkscreen', ui-monospace, monospace;
+  font-weight: 400;
+}
+
+[data-theme='arcade'] :is(.eyebrow, .game-level) {
+  letter-spacing: 0.06em;
+}
+
+[data-theme='arcade'] :is(.tool, .size-name) {
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+/* Silkscreen Bold fills in W and the times sign below wordmark size. */
+[data-theme='arcade'] :is(h2, .win-title, .game-size, .btn-hero-label) {
+  font-weight: 400;
+}
+
+[data-theme='arcade'] .brand-mark {
+  color: var(--accent-2);
+}
+
+[data-theme='arcade'] .btn-hero-label::after {
+  content: '_';
+  margin-left: 0.15em;
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+[data-theme='arcade'] h2 {
+  font-size: 1.5rem;
+}
+
+[data-theme='arcade'] .chip,
+[data-theme='arcade'] .size-opt {
+  border-width: 3px;
+  border-color: #000;
+}
+
+[data-theme='arcade'] .chip[aria-selected='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: #000;
+}
+
+[data-theme='arcade'] .pic {
+  box-shadow: 0 0 0 3px #000;
+}
+
+[data-theme='arcade'] .pic[aria-checked='true'] {
+  box-shadow: 0 0 0 3px #000, 0 0 0 6px var(--accent), 0 0 0 9px #000;
+}
+
+[data-theme='arcade'] .progress-track {
+  height: 10px;
+  border-radius: 0;
+  background: #000;
+  box-shadow: 0 0 0 2px #000;
+}
+
+[data-theme='arcade'] .progress-fill {
+  border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--accent-2) 0 8px, transparent 8px 10px);
+}
+
+[data-theme='arcade'] .switch::after {
+  background: var(--ink-3);
+}
+
+[data-theme='arcade'] .tile {
+  image-rendering: auto;
+}
+
+/* ============ Riso ============ */
+
+[data-theme='riso'] {
+  color-scheme: light;
+
+  --bg: #f4eee3;
+  --surface: #fbf7ef;
+  --surface-2: #f0e7d7;
+  --surface-3: #e6dac5;
+  --ink: #1d3f9e;
+  --ink-2: #3a5ab4;
+  --ink-3: #6f82c2;
+  --line: rgba(29, 63, 158, 0.22);
+  --line-strong: #1d3f9e;
+  --accent: #1d3f9e;
+  --on-accent: #fbf7ef;
+  --accent-2: #ff4fa3;
+  --on-accent-2: #1d3f9e;
+  --yellow: #ffd60a;
+  --gold: #ff4fa3;
+  --star-off: #e6dac5;
+  --focus: #ff4fa3;
+  --hint: #ff4fa3;
+  --on-hint: #1d3f9e;
+  --scrim: rgba(29, 63, 158, 0.22);
+
+  --texture: radial-gradient(rgba(255, 79, 163, 0.26) 1px, transparent 1.6px);
+  --texture-size: 7px 7px;
+  --texture-opacity: 1;
+  --texture-blend: multiply;
+  --glow: none;
+
+  --font-display: 'Archivo', 'Arial Black', 'Helvetica Neue', sans-serif;
+  --font-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-num: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --display-weight: 860;
+  --display-stretch: 125%;
+  --display-tracking: -0.02em;
+  --display-case: uppercase;
+  --num-weight: 800;
+  --num-tracking: -0.01em;
+
+  --radius: 0px;
+  --radius-s: 0px;
+  --btn-radius: 0px;
+  --chip-radius: 999px;
+  --sheet-radius: 0px;
+  --switch-radius: 999px;
+
+  --btn-border-w: 0px;
+  --btn-border: transparent;
+  --btn-weight: 750;
+  --btn-case: uppercase;
+  --btn-tracking: 0.03em;
+  --btn-shadow: 5px 5px 0 var(--accent-2);
+  --btn-shadow-press: 1px 1px 0 var(--accent-2);
+  --btn-press: translate(4px, 4px);
+  --btn2-bg: transparent;
+  --btn2-bg-hover: rgba(255, 79, 163, 0.12);
+  --btn2-border-w: 2px;
+  --btn2-border: var(--ink);
+  --btn2-shadow: 4px 4px 0 rgba(255, 79, 163, 0.55);
+  --icon-btn-border: 2px solid var(--ink);
+  --icon-btn-shadow: 3px 3px 0 rgba(255, 79, 163, 0.55);
+  --opt-border-w: 2px;
+  --opt-shadow: 4px 4px 0 var(--accent-2);
+
+  --card-bg: var(--surface);
+  --card-border: 2px solid var(--ink);
+  --card-shadow: 4px 4px 0 var(--accent-2);
+  --card-border-strong: 2px solid var(--ink);
+  --sheet-border: 2px solid var(--ink);
+  --sheet-shadow: 0 -8px 0 rgba(255, 79, 163, 0.45);
+
+  --board-bg: var(--yellow);
+  --board-pad: 9px;
+  --board-radius: 0px;
+  --board-border: 2px solid var(--ink);
+  --board-shadow: 10px 10px 0 var(--accent-2);
+  --tile-gap: 5px;
+  --tile-radius: 0px;
+  --tile-shadow: 3px 3px 0 rgba(255, 79, 163, 0.95);
+  --tile-overlay: radial-gradient(rgba(29, 63, 158, 0.2) 0.7px, transparent 1.3px) 0 0 / 4px 4px;
+  --tile-overlay-blend: multiply;
+  --slot-bg: radial-gradient(var(--ink) 1px, transparent 1.6px) 0 0 / 6px 6px;
+  --slot-shadow: inset 0 0 0 2px var(--ink);
+  --num-bg: var(--ink);
+  --num-ink: var(--yellow);
+  --num-radius: 0px;
+  --swatch-tile-shadow: 2px 2px 0 #ff4fa3;
+  --preview-board-border: 2px solid #1d3f9e;
+  --thumb-shadow: 0 0 0 2px var(--ink), 5px 5px 0 2px var(--accent-2);
+  --demo-tilt: -1.5deg;
+}
+
+/* Off-register: the pink plate sits a few pixels away from the blue. */
+[data-theme='riso'] .wordmark,
+[data-theme='riso'] .win-title {
+  text-shadow: 0.06em 0.05em 0 rgba(255, 79, 163, 0.9);
+}
+
+[data-theme='riso'] .win-title {
+  font-size: clamp(1.8rem, 7.4vw, 2.6rem);
+}
+
+[data-theme='riso'] .wordmark {
+  --wm-ratio: 6.05;
+  line-height: 0.86;
+}
+
+[data-theme='riso'] h2 {
+  text-shadow: 2px 2px 0 rgba(255, 79, 163, 0.85);
+}
+
+[data-theme='riso'] .home-lede {
+  font-weight: 500;
+}
+
+[data-theme='riso'] .chip {
+  border: 2px solid var(--ink);
+  color: var(--ink);
+}
+
+[data-theme='riso'] .chip[aria-selected='true'] {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--ink);
+}
+
+[data-theme='riso'] .progress-track {
+  height: 8px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+[data-theme='riso'] .progress-fill {
+  border-radius: 0;
+  background: var(--accent-2);
+}
+
+[data-theme='riso'] .tool[aria-pressed='true'] {
+  background: var(--accent-2);
+  color: var(--ink);
+}
+
+[data-theme='riso'] .badge {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+[data-theme='riso'] .pic[aria-checked='true'] {
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--ink), 6px 6px 0 5px var(--accent-2);
+}
+
+/* ============ Grove ============ */
+
+[data-theme='grove'] {
+  color-scheme: light;
+
+  --bg: #e2e5d5;
+  --surface: #f4f2e8;
+  --surface-2: #eaeadd;
+  --surface-3: #dadecb;
+  --ink: #1d3325;
+  --ink-2: #405547;
+  --ink-3: #6f8073;
+  --line: rgba(29, 51, 37, 0.13);
+  --line-strong: rgba(29, 51, 37, 0.32);
+  --accent: #bd5a2c;
+  --on-accent: #fff6ec;
+  --accent-2: #6a8838;
+  --on-accent-2: #fbfbf2;
+  --gold: #d6962a;
+  --star-off: #d1d5c1;
+  --focus: #6a8838;
+  --hint: #6a8838;
+  --on-hint: #fbfbf2;
+  --scrim: rgba(29, 51, 37, 0.3);
+
+  --texture:
+    repeating-linear-gradient(0deg, rgba(29, 51, 37, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(29, 51, 37, 0.03) 0 1px, transparent 1px 4px);
+  --texture-size: auto;
+  --texture-opacity: 1;
+  --texture-blend: multiply;
+  --glow: radial-gradient(1000px 600px at 70% 0%, rgba(255, 255, 255, 0.45), transparent 60%);
+
+  --font-display: 'Young Serif', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-num: 'Young Serif', Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-case: none;
+  --num-weight: 400;
+  --num-tracking: 0;
+
+  --radius: 22px;
+  --radius-s: 16px;
+  --btn-radius: 999px;
+  --chip-radius: 999px;
+  --sheet-radius: 30px;
+  --switch-radius: 999px;
+
+  --btn-border-w: 0px;
+  --btn-border: transparent;
+  --btn-weight: 650;
+  --btn-shadow: 0 3px 0 #8f3e1a, 0 14px 22px -14px rgba(189, 90, 44, 0.8);
+  --btn-shadow-press: 0 0 0 #8f3e1a;
+  --btn-press: translateY(3px);
+  --btn2-bg: var(--surface);
+  --btn2-bg-hover: #fbfaf3;
+  --btn2-border-w: 1px;
+  --btn2-border: var(--line);
+  --btn2-shadow: 0 3px 0 rgba(29, 51, 37, 0.14);
+  --icon-btn-border: 1px solid var(--line);
+  --icon-btn-bg: var(--surface);
+  --icon-btn-radius: 999px;
+  --icon-btn-shadow: 0 2px 0 rgba(29, 51, 37, 0.12);
+  --opt-border-w: 1.5px;
+
+  --card-bg: var(--surface);
+  --card-border: 1px solid var(--line);
+  --card-shadow: 0 3px 0 rgba(29, 51, 37, 0.08);
+  --sheet-border: 0;
+  --sheet-shadow: 0 -20px 50px -20px rgba(29, 51, 37, 0.45);
+
+  --board-bg: #ccd2bb;
+  --board-pad: 12px;
+  --board-radius: 32px;
+  --board-border: 0;
+  --board-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -4px 0 rgba(29, 51, 37, 0.1), 0 34px 54px -30px rgba(29, 51, 37, 0.6);
+  --tile-gap: 7px;
+  --tile-radius: 17px;
+  --tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 3px 0 rgba(29, 51, 37, 0.2), 0 12px 18px -12px rgba(29, 51, 37, 0.7);
+  --slot-bg: rgba(29, 51, 37, 0.07);
+  --slot-shadow: inset 0 3px 6px rgba(29, 51, 37, 0.14);
+  --num-bg: rgba(244, 242, 232, 0.94);
+  --num-ink: #1d3325;
+  --num-radius: 999px;
+  --swatch-tile-shadow: 0 1.5px 0 rgba(29, 51, 37, 0.25);
+  --thumb-shadow: 0 0 0 4px var(--surface), 0 10px 20px -10px rgba(29, 51, 37, 0.6);
+  --demo-tilt: -2deg;
+}
+
+[data-theme='grove'] .wordmark {
+  --wm-ratio: 3.8;
+  letter-spacing: -0.03em;
+}
+
+[data-theme='grove'] .wordmark::after {
+  content: '.';
+  color: var(--accent);
+}
+
+[data-theme='grove'] .chip[aria-selected='true'] {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+  color: var(--on-accent-2);
+}
+
+[data-theme='grove'] .tool[aria-pressed='true'] {
+  background: var(--accent-2);
+  color: var(--on-accent-2);
+}
+
+[data-theme='grove'] .progress-fill {
+  background: var(--accent-2);
+}
