@@ -4,9 +4,10 @@
   "description": "A modern shuffle puzzle game with multiple difficulty levels and beautiful images",
   "main": "index.html",
   "scripts": {
-    "build": "echo 'This is a static site. Files are ready for deployment.' && exit 0",
     "start": "npx serve .",
-    "dev": "npx serve . --listen 3000"
+    "dev": "npx serve . --listen 3000",
+    "test": "node --test tests/*.test.mjs",
+    "build": "echo \"Static site: no build step. Deploy the folder as is.\""
   },
   "keywords": [
     "puzzle",
@@ -19,5 +20,6 @@
   "license": "MIT",
   "devDependencies": {
     "serve": "^14.2.1"
-  }
+  },
+  "type": "module"
 }
